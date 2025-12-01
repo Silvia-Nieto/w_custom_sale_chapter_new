@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Tree y Form para Chapter Template -->
+  <record id="view_sale_chapter_template_tree" model="ir.ui.view">
+    <field name="name">sale.chapter.template.tree</field>
+    <field name="model">sale.chapter.template</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_sale_chapter_template_form" model="ir.ui.view">
+    <field name="name">sale.chapter.template.form</field>
+    <field name="model">sale.chapter.template</field>
+    <field name="arch" type="xml">
+      <form string="Capítulo plantilla">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="description"/>
+          </group>
+          <notebook>
+            <page string="Secciones">
+              <field name="section_ids">
+                <tree editable="bottom">
+                  <field name="name"/>
+                  <field name="product_categ_id"/>
+                </tree>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Menú -->
+  <menuitem id="menu_sale_chapter_template_root"
+            name="Capítulos plantilla"
+            parent="sale.sale_menu_root"/>
+
+  <record id="action_sale_chapter_template" model="ir.actions.act_window">
+    <field name="name">Capítulos plantilla</field>
+    <field name="res_model">sale.chapter.template</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <menuitem id="menu_sale_chapter_template"
+            name="Plantillas de capítulos"
+            parent="menu_sale_chapter_template_root"
+            action="action_sale_chapter_template"/>
+</odoo>
+
